@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>লেনদেনের ইতিহাস</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* ছবির কালার প্যালেট থেকে নেওয়া কালার ভেরিয়েবল */
+        :root {
+            --bg-color: #f0f2f5; /* পেজের ব্যাকগ্রাউন্ড (হালকা ধূসর) */
+            --card-bg: #fff; /* কার্ডের ব্যাকগ্রাউন্ড (সাদা) */
+            --text-color: #333;
+            --date-header-bg: #e0e6ec; /* তারিখের হেডারের ব্যাকগ্রাউন্ড (হালকা নীল/ধূসর) */
+            --success-color: #28a745; /* ডিপোজিট কালার (সবুজ) */
+            --fail-color: #403085; /* উইথড্রয়াল কালার (লাল) */
+            --icon-plus-bg: rgba(40, 167, 69, 0.1); /* ডিপোজিট আইকনের ব্যাকগ্রাউন্ড */
+            --icon-minus-bg: rgba(220, 53, 69, 0.1); /* উইথড্রয়াল আইকনের ব্যাকগ্রাউন্ড */
+            --icon-request-bg: rgba(255, 193, 7, 0.1); /* রিকোয়েস্ট আইকনের ব্যাকগ্রাউন্ড */
+            --border-color: #eee;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .transaction-history {
+            width: 100%;
+            max-width: 600px;
+            background-color: var(--card-bg);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            min-height: 100vh;
+        }
+
+        .date-header {
+            background-color: var(--date-header-bg);
+            color: var(--text-color);
+            font-weight: bold;
+            padding: 10px 15px;
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-color);
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .left-side {
+            display: flex;
+            align-items: flex-start;
+            flex-grow: 1;
+        }
+
+        .icon-box {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+        
+        /* Icon Colors Matching Image */
+        .icon-deposit {
+            background-color: var(--icon-plus-bg);
+            color: var(--success-color);
+        }
+        .icon-withdraw {
+            background-color: var(--icon-minus-bg);
+            color: var(--fail-color);
+        }
+        .icon-request {
+            background-color: var(--icon-request-bg);
+            color: #ffc107; /* ছবির মতো হলুদ/গোল্ডেন */
+        }
+
+        .details {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            overflow: hidden;
+        }
+
+        .time {
+            font-size: 0.85em;
+            color: #6c757d;
+            margin-bottom: 4px;
+        }
+
+        .description {
+            font-size: 0.95em;
+            line-height: 1.3;
+            word-wrap: break-word;
+        }
+        
+        .right-side {
+            text-align: right;
+            margin-left: 10px;
+            min-width: 70px;
+        }
+
+        .amount {
+            font-weight: 600;
+            font-size: 1em;
+        }
+
+        .amount.deposit {
+            color: var(--success-color);
+        }
+
+        .amount.withdraw {
+            color: var(--fail-color);
+        }
+        
+        /* Mobile adjustments */
+        @media (max-width: 400px) {
+            .transaction-item {
+                padding: 10px;
+            }
+            .time {
+                font-size: 0.75em;
+            }
+            .description {
+                font-size: 0.85em;
+            }
+            .amount {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="transaction-history">
+
+    <!-- তারিখ: 17.01.2025 -->
+    <div class="date-header">01.11.2025</div>
+    
+    <div class="transaction-item">
+        <div class="left-side">
+            <div class="icon-box icon-deposit"><i class="fas fa-plus"></i></div>
+            <div class="details">
+                <span class="time">1:04 am</span>
+                <span class="description">Deposit in the amount of 300.00 BDT</span>
+            </div>
+        </div>
+        <div class="right-side">
+            <span class="amount deposit">+300 ৳</span>
+        </div>
+    </div>
+    
+    <div class="transaction-item">
+        <div class="left-side">
+            <div class="icon-box icon-withdraw"><i class="fas fa-minus"></i></div>
+            <div class="details">
+                <span class="time">12:22 am</span>
+                <span class="description">Withdrawal of funds in the amount of 40000.00 BDT, (20000.00 BDT). Request Nº3148514591</span>
+            </div>
+        </div>
+        <div class="right-side">
+            <span class="amount withdraw">-40000 ৳</span>
+        </div>
+    </div>
+
+    <div class="transaction-item">
+        <div class="left-side">
+            <div class="icon-box icon-request"><i class="fas fa-clock"></i></div>
+            <div class="details">
+                <span class="time">12:21 am</span>
+                <span class="description">Request Nº3148514591 to withdraw funds in the amount of 20000.00 BDT</span>
+            </div>
+        </div>
+        <div class="right-side">
+            <span class="amount withdraw">-40000 ৳</span>
+        </div>
+    </div>
+    
+    <div class="transaction-item">
+        <div class="left-side">
+            <div class="icon-box icon-deposit"><i class="fas fa-plus"></i></div>
+            <div class="details">
+                <span class="time">12:04 am</span>
+                <span class="description">20000.00 BDT bonus credited to account</span>
+            </div>
+        </div>
+        <div class="right-side">
+            <span class="amount deposit">+20000 ৳</span>
+        </div>
+    </div>
+    
+    <div class="transaction-item">
+        <div class="left-side">
+            <div class="icon-box icon-deposit"><i class="fas fa-plus"></i></div>
+            <div class="details">
+                <span class="time">12:04 am</span>
+                <span class="description">Deposit in the amount of 20000.00 BDT</span>
+            </div>
+        </div>
+        <div class="right-side">
+            <span class="amount deposit">+20000 ৳</span>
+        </div>
+    </div>
+
+    <!-- তারিখ: 29.10.2025 -->
+    <div class="date-header">29.10.2025</div>
+    
+    <div class="transaction-item">
+        <div class="left-side">
+            <div class="icon-box icon-deposit"><i class="fas fa-plus"></i></div>
+            <div class="details">
+                <span class="time">08:00 pm</span>
+                <span class="description">Receipt of payment in the amount of 5000.00 BDT made using "E-wallets"</span>
+            </div>
+        </div>
+        <div class="right-side">
+            <span class="amount deposit">+5000 ৳</span>
+        </div>
+    </div>
+    
+    <div class="transaction-item">
+        <div class="left-side">
+            <div class="icon-box icon-deposit"><i class="fas fa-plus"></i></div>
+            <div class="details">
+                <span class="time">03:34 pm</span>
+                <span class="description">Receipt of payment in the amount of 6400.00 BDT made using "E-wallets"</span>
+            </div>
+        </div>
+        <div class="right-side">
+            <span class="amount deposit">+6400 ৳</span>
+        </div>
+    </div>
+    
+    <div class="transaction-item">
+        <div class="left-side">
+            <div class="icon-box icon-deposit"><i class="fas fa-plus"></i></div>
+            <div class="details">
+                <span class="time">12:26 pm</span>
+                <span class="description">Receipt of payment in the amount of 5000.00 BDT made using "E-wallets"</span>
+            </div>
+        </div>
+        <div class="right-side">
+            <span class="amount deposit">+5000 ৳</span>
+        </div>
+    </div>
+    
+    <div class="transaction-item">
+        <div class="left-side">
+            <div class="icon-box icon-deposit"><i class="fas fa-plus"></i></div>
+            <div class="details">
+                <span class="time">11:57 am</span>
+                <span class="description">Receipt of payment in the amount of 5000.00 BDT made using "E-wallets"</span>
+            </div>
+        </div>
+        <div class="right-side">
+            <span class="amount deposit">+5000 ৳</span>
+        </div>
+    </div>
+    
+    <div class="transaction-item">
+        <div class="left-side">
+            <div class="icon-box icon-deposit"><i class="fas fa-plus"></i></div>
+            <div class="details">
+                <span class="time">11:18 am</span>
+                <span class="description">Receipt of payment in the amount of 5000.00 BDT made using "E-wallets"</span>
+            </div>
+        </div>
+        <div class="right-side">
+            <span class="amount deposit">+5000 ৳</span>
+        </div>
+    </div>
+
+    <div class="transaction-item">
+        <div class="left-side">
+            <div class="icon-box icon-deposit"><i class="fas fa-plus"></i></div>
+            <div class="details">
+                <span class="time">11:00 am</span>
+                <span class="description">Deposit in the amount of 5000.00 BDT</span>
+            </div>
+        </div>
+        <div class="right-side">
+            <span class="amount deposit">+5000 ৳</span>
+        </div>
+    </div>
+
+    <div class="transaction-item">
+        <div class="left-side">
+            <div class="icon-box icon-deposit"><i class="fas fa-plus"></i></div>
+            <div class="details">
+                <span class="time">10:50 am</span>
+                <span class="description">Deposit in the amount of 2000.00 BDT</span>
+            </div>
+        </div>
+        <div class="right-side">
+            <span class="amount deposit">+2000 ৳</span>
+        </div>
+    </div>
+
+    <div class="transaction-item">
+        <div class="left-side">
+            <div class="icon-box icon-deposit"><i class="fas fa-plus"></i></div>
+            <div class="details">
+                <span class="time">10:14 am</span>
+                <span class="description">Deposit in the amount of 1800.00 BDT</span>
+            </div>
+        </div>
+        <div class="right-side">
+            <span class="amount deposit">+1800 ৳</span>
+        </div>
+    </div>
+    
+    <!-- If you want to force the date to be 01/11/2025 -->
+    <!-- <script>
+        document.querySelectorAll('.date-header').forEach(header => {
+            header.textContent = '01/11/2025'; 
+        });
+    </script> -->
+
+</div>
+
+</body>
+</html>
